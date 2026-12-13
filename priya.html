@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Priya! 🎂🌸💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="1" class="is-locked">
+  <!-- Ambient Background Layers -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- Ice-Blue Password Lock Screen (First Page Gate) -->
+  <section class="lock-screen" id="lock-screen" aria-label="Birthday Surprise Lock Screen">
+    <div class="ice-decor" aria-hidden="true">
+      <span class="ice-float f1">🩵</span>
+      <span class="ice-float f2">🌸</span>
+      <span class="ice-float f3">💙</span>
+      <span class="ice-float f4">🌺</span>
+      <span class="ice-float f5">🤍</span>
+      <span class="ice-float f6">🪻</span>
+      <span class="ice-float f7">🩵</span>
+      <span class="ice-float f8">🌸</span>
+    </div>
+
+    <div class="lock-card" id="lock-card">
+      <div class="lock-corners" aria-hidden="true">
+        <span class="corner tl">🌸🩵</span>
+        <span class="corner tr">🩵🌺</span>
+        <span class="corner bl">💙🪻</span>
+        <span class="corner br">🌸🤍</span>
+      </div>
+
+      <div class="lock-emblem">🩵🔒</div>
+      <div class="lock-badge">✨ For Priya Only ✨</div>
+      <h1 class="lock-title">Secret Birthday Surprise</h1>
+      <p class="lock-subtitle">Enter the password to unlock your flowers, cake &amp; letter 🌸</p>
+
+      <div class="lock-hint-box">
+        <span class="hint-icon">💡</span>
+        <span><strong>Hint:</strong> What does your boyfriend love about you most?</span>
+      </div>
+
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <div class="lock-input-wrap">
+          <input
+            id="lock-password-input"
+            type="password"
+            placeholder="Type secret password..."
+            aria-label="Password"
+            required
+          />
+          <button
+            type="button"
+            id="toggle-pw-btn"
+            class="toggle-pw-btn"
+            aria-label="Show or hide password"
+            title="Show/Hide password"
+          >👁️</button>
+        </div>
+        <button type="submit" class="btn lock-submit-btn">
+          Unlock Surprise 🩵
+        </button>
+      </form>
+
+      <p class="lock-error" id="lock-error" role="alert" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-heart">🌸</span>
+      <span>Priya's Day</span>
+    </div>
+
+    <nav class="step-nav" aria-label="Birthday chapters">
+      <button class="step-dot active" data-target="1" title="1. Flowers">
+        <span class="dot-num">1</span>
+        <span class="dot-label">Flowers</span>
+      </button>
+      <button class="step-dot" data-target="2" title="2. Balloons">
+        <span class="dot-num">2</span>
+        <span class="dot-label">Balloons</span>
+      </button>
+      <button class="step-dot" data-target="3" title="3. Cake">
+        <span class="dot-num">3</span>
+        <span class="dot-label">Cake</span>
+      </button>
+      <button class="step-dot" data-target="4" title="4. Photos">
+        <span class="dot-num">4</span>
+        <span class="dot-label">Photos</span>
+      </button>
+      <button class="step-dot" data-target="5" title="5. Letter">
+        <span class="dot-num">5</span>
+        <span class="dot-label">Letter</span>
+      </button>
+      <button class="step-dot" data-target="6" title="6. Finale">
+        <span class="dot-num">6</span>
+        <span class="dot-label">Bbyyy!</span>
+      </button>
+    </nav>
+
+    <button id="music-toggle" class="music-btn" type="button" aria-pressed="false" title="Play Birthday Music Box">
+      <span class="music-icon">🎵</span>
+      <span class="music-text">Play Tune</span>
+    </button>
+  </header>
+
+  <!-- Main Multi-Page Stage -->
+  <main class="stage">
+    <!-- PAGE 1: Cat with Sunflower ("Flowers for my pretty girl") -->
+    <section class="page active" id="page-1" data-page="1" aria-label="Flowers for Priya">
+      <div class="card hero-card">
+        <div class="ribbon-badge">✨ Special Birthday Surprise ✨</div>
+        <h1 class="title-display">Happy Birthday, <span class="highlight-name">Priya</span>!</h1>
+        <p class="subtitle">Before anything else, someone brought you a little flower today...</p>
+
+        <div class="photo-frame polaroid tilt-left">
+          <img src="assets/cat-flower.jpg" alt="Cute cat holding a sunflower saying Flowers for my pretty girl" />
+          <div class="polaroid-caption">Flowers for the prettiest girl 🌻</div>
+        </div>
+
+        <p class="page-note">
+          Every page ahead holds a tiny surprise made just for you. Ready to start?
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-primary next-btn" data-next="2">
+            Start Your Surprise 🎈 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Flying Balloons -->
+    <section class="page" id="page-2" data-page="2" aria-label="Flying Balloons">
+      <div class="card balloon-card">
+        <div class="ribbon-badge">🎈 Wish Sky</div>
+        <h2 class="title-display">Pop the Flying Balloons!</h2>
+        <p class="subtitle">Tap the floating balloons to pop them and catch sweet birthday wishes ✨</p>
+
+        <div class="balloon-hud">
+          <div class="hud-pill">Popped: <strong id="popped-count">0</strong> / 7 wishes</div>
+          <button id="release-balloons-btn" class="btn btn-soft btn-sm" type="button">
+            Release More Balloons 🎈
+          </button>
+        </div>
+
+        <div class="balloon-sky" id="balloon-sky">
+          <div class="wish-toast" id="wish-toast" aria-live="polite">
+            Tap any balloon floating up! 💕
+          </div>
+        </div>
+
+        <div class="actions space-between">
+          <button class="btn btn-ghost prev-btn" data-prev="1">← Back</button>
+          <button class="btn btn-primary next-btn" data-next="3">
+            Time for Cake! 🎂 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Cake Cutting & Candle Blowing -->
+    <section class="page" id="page-3" data-page="3" aria-label="Cake Cutting">
+      <div class="card cake-card">
+        <div class="ribbon-badge">🎂 Make a Wish</div>
+        <h2 class="title-display">Blow the Candles &amp; Cut the Cake!</h2>
+        <p class="subtitle" id="cake-instruction">
+          Step 1: Tap each glowing candle (or press Blow Candles) to make your birthday wish!
+        </p>
+
+        <div class="cake-stage" id="cake-stage">
+          <!-- Interactive SVG/CSS Birthday Cake -->
+          <div class="cake-wrapper" id="cake-wrapper">
+            <div class="candles-row" id="candles-row">
+              <button class="candle" type="button" data-lit="true" aria-label="Candle 1">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax c1"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Candle 2">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax c2"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Candle 3">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax c3"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Candle 4">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax c1"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Candle 5">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax c2"></span>
+              </button>
+            </div>
+
+            <div class="cake-body" id="cake-body">
+              <div class="cake-top-layer">
+                <div class="frosting-drips">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-tag">Priya 💖</div>
+              </div>
+              <div class="cake-bottom-layer">
+                <div class="sprinkles"></div>
+              </div>
+              <!-- Slice that slides out when cut -->
+              <div class="cake-slice" id="cake-slice" aria-hidden="true">
+                <div class="slice-frosting"></div>
+                <div class="slice-filling"></div>
+                <div class="slice-berry">🍓</div>
+              </div>
+              <div class="knife-fx" id="knife-fx" aria-hidden="true">🔪</div>
+            </div>
+            <div class="cake-stand"></div>
+          </div>
+
+          <div class="cake-controls">
+            <button id="blow-all-btn" class="btn btn-soft" type="button">
+              🌬️ Blow All Candles
+            </button>
+            <button id="cut-cake-btn" class="btn btn-gold" type="button" disabled>
+              🔪 Cut the Cake!
+            </button>
+            <button id="reset-cake-btn" class="btn btn-ghost btn-sm hidden" type="button">
+              ↺ Relight Cake
+            </button>
+          </div>
+        </div>
+
+        <div class="actions space-between">
+          <button class="btn btn-ghost prev-btn" data-prev="2">← Back</button>
+          <button class="btn btn-primary next-btn" data-next="4">
+            See Your Photos 📸 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Priya's Photos -->
+    <section class="page" id="page-4" data-page="4" aria-label="Priya's Photos">
+      <div class="card photos-card">
+        <div class="ribbon-badge">🦋 Blue Blooms &amp; Beautiful You</div>
+        <h2 class="title-display">Our Favorite Smile — <span class="highlight-blue">Priya</span></h2>
+        <p class="subtitle">Tap the photo frame to view it full-screen ✨</p>
+
+        <div class="scrapbook-layout">
+          <div class="sticky-note note-left">
+            <span>💙</span>
+            <p>Effortlessly gorgeous in every single frame.</p>
+          </div>
+
+          <button class="photo-frame gallery-frame" id="open-lightbox-btn" type="button" title="Click to zoom photo">
+            <img src="assets/priya-photos.jpg" alt="Collage of Priya's photos decorated with blue flowers and butterflies" />
+            <span class="zoom-hint">🔍 Tap to zoom</span>
+          </button>
+
+          <div class="sticky-note note-right">
+            <span>🌸</span>
+            <p>May your smile stay just as bright all year long!</p>
+          </div>
+        </div>
+
+        <div class="actions space-between">
+          <button class="btn btn-ghost prev-btn" data-prev="3">← Back</button>
+          <button class="btn btn-primary next-btn" data-next="5">
+            You Have a Letter 💌 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Cat in/with Envelope & Personal Message -->
+    <section class="page" id="page-5" data-page="5" aria-label="Cat with Envelope and Message">
+      <div class="card letter-card">
+        <div class="ribbon-badge">💌 Special Delivery</div>
+        <h2 class="title-display">A Little Cat Brought You This!</h2>
+        <p class="subtitle">Tap the envelope below to read your birthday message 💕</p>
+
+        <div class="delivery-stage">
+          <div class="cat-courier-wrap">
+            <img class="cat-courier-img" src="assets/cat-envelope.jpg" alt="Cute white cat in a flower meadow carrying a pink heart envelope" />
+          </div>
+
+          <div class="envelope-interactive" id="envelope-box">
+            <button id="open-envelope-btn" class="envelope-trigger" type="button" aria-expanded="false">
+              <div class="env-flap"></div>
+              <div class="env-body">
+                <span class="env-heart">💖</span>
+                <span class="env-label">Tap to Open Letter for Priya</span>
+              </div>
+            </button>
+
+            <div class="letter-paper hidden" id="letter-paper">
+              <div class="letter-header">
+                <span class="letter-salutation">Dearest Priya,</span>
+                <button id="edit-message-btn" class="edit-msg-btn" type="button" title="Write or customize the birthday message">
+                  ✏️ Edit Message
+                </button>
+              </div>
+              <div class="letter-body" id="letter-body"></div>
+              <div class="letter-signoff" id="letter-signoff">With all my love, always 💖</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions space-between">
+          <button class="btn btn-ghost prev-btn" data-prev="4">← Back</button>
+          <button class="btn btn-primary next-btn" data-next="6">
+            Final Surprise 🎉 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: Finale — Happy Birthday Bbyyy! -->
+    <section class="page" id="page-6" data-page="6" aria-label="Happy Birthday Bbyyy Finale">
+      <div class="card finale-card">
+        <div class="finale-banner-bg"></div>
+        <div class="ribbon-badge pulse">🎉 Celebration Time 🎉</div>
+        <h2 class="finale-title">HAPPY BIRTHDAY BBYYY!! 💖</h2>
+        <p class="finale-sub">Here's to the happiest, brightest year ahead for you, <strong>Priya</strong>!</p>
+
+        <div class="party-cat-frame">
+          <img src="assets/cat-party.jpg" alt="Cute kitten wearing a party hat raising paws with confetti" />
+          <div class="party-badge">🥳 Party Mode ON!</div>
+        </div>
+
+        <p class="page-note">
+          Wishing you endless laughter, warm hugs, sweet surprises, and everything your heart desires! 🌸✨
+        </p>
+
+        <div class="actions center-wrap">
+          <button class="btn btn-ghost prev-btn" data-prev="5">← Back</button>
+          <button id="fireworks-btn" class="btn btn-gold" type="button">
+            🎆 Launch Fireworks!
+          </button>
+          <button class="btn btn-primary next-btn" data-next="1">
+            ↺ Replay From Start
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Priya's Photos -->
+  <div class="modal hidden" id="photo-modal" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="modal-backdrop" id="photo-modal-close"></div>
+    <div class="modal-content photo-modal-content">
+      <button class="modal-x" id="photo-modal-x" type="button" aria-label="Close photo">✕</button>
+      <img src="assets/priya-photos.jpg" alt="Priya photo collage full view" />
+      <p class="modal-caption">Happy Birthday, Priya 💙🦋</p>
+    </div>
+  </div>
+
+  <!-- Message Editor Modal (so user can paste their own exact message for Priya anytime!) -->
+  <div class="modal hidden" id="message-modal" role="dialog" aria-modal="true" aria-label="Customize Birthday Message">
+    <div class="modal-backdrop" id="message-modal-close"></div>
+    <div class="modal-content editor-modal-content">
+      <button class="modal-x" id="message-modal-x" type="button" aria-label="Close editor">✕</button>
+      <h3>Customize Priya's Letter 💌</h3>
+      <p class="editor-hint">
+        Type or paste your personal message for Priya below. You can also copy a shareable link that keeps your message!
+      </p>
+      <label class="editor-label" for="custom-message-input">Your Message:</label>
+      <textarea id="custom-message-input" rows="6"></textarea>
+      <label class="editor-label" for="custom-signoff-input">Sign-off:</label>
+      <input id="custom-signoff-input" type="text" />
+      <div class="editor-actions">
+        <button id="save-message-btn" class="btn btn-primary" type="button">Save Message 💖</button>
+        <button id="copy-link-btn" class="btn btn-soft" type="button">Copy Share Link 🔗</button>
+        <button id="reset-message-btn" class="btn btn-ghost btn-sm" type="button">Reset Default</button>
+      </div>
+      <div class="copy-status" id="copy-status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
